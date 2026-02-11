@@ -40,7 +40,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Initialize project environments and basic infrastructure.
 
--   [ ] T001 Create Neon database
+-   [X] T001 Create Neon database
     -   **Description**: Create a new project and database instance on Neon PostgreSQL. This involves configuring basic connection settings.
     -   **Acceptance Criteria**:
         -   Neon project is created successfully.
@@ -51,7 +51,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: None
     -   **Complexity**: S
     -   **Files to create/modify**: `N/A` (external setup)
--   [ ] T002 [P] Next.js project init in `frontend/`
+-   [X] T002 [P] Next.js project init in `frontend/`
     -   **Description**: Initialize a new Next.js project within the `frontend/` directory. This sets up the basic structure for the user interface.
     -   **Acceptance Criteria**:
         -   A new Next.js project is scaffolded in `frontend/`.
@@ -67,7 +67,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Set up core backend services and MCP server initialization, establishing prerequisites for user stories.
 
--   [ ] T003 SQLModel setup in `backend/`
+-   [X] T003 SQLModel setup in `backend/`
     -   **Description**: Configure SQLModel in the `backend/` application for ORM functionalities. This includes setting up the engine and session management.
     -   **Acceptance Criteria**:
         -   SQLModel engine is initialized.
@@ -78,7 +78,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T001
     -   **Complexity**: S
     -   **Files to create/modify**: `backend/pyproject.toml`, `backend/src/database.py`, `backend/src/__init__.py`
--   [ ] T004 [P] Initialize MCP server in `backend/`
+-   [X] T004 [P] Initialize MCP server in `backend/`
     -   **Description**: Set up the initial structure for the MCP server. This involves configuring the MCP SDK and preparing for tool registration.
     -   **Acceptance Criteria**:
         -   MCP SDK is integrated into the backend project.
@@ -94,7 +94,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Implement the core data models for Task, Conversation, and Message, along with Alembic migrations.
 
--   [ ] T005 [P] [US1] Create Task model in `backend/src/models/task.py`
+-   [X] T005 [P] [US1] Create Task model in `backend/src/models/task.py`
     -   **Description**: Define the SQLModel `Task` entity with all specified fields, validation rules, and relationships as per `data-model.md`.
     -   **Acceptance Criteria**:
         -   `Task` model class is defined with `id`, `title`, `description`, `status`, `priority`, `due_date`, `created_at`, `updated_at`, `user_id`.
@@ -105,7 +105,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T003
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/models/task.py`
--   [ ] T006 [P] [US1] Create Conversation & Message models in `backend/src/models/conversation.py`, `backend/src/models/message.py`
+-   [X] T006 [P] [US1] Create Conversation & Message models in `backend/src/models/conversation.py`, `backend/src/models/message.py`
     -   **Description**: Define the SQLModel `Conversation` and `Message` entities, including their fields, relationships, and validation rules from `data-model.md`.
     -   **Acceptance Criteria**:
         -   `Conversation` model class defined with `id`, `user_id`, `title`, `created_at`, `updated_at`, `status`, `last_message_at`.
@@ -116,7 +116,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T003
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/models/conversation.py`, `backend/src/models/message.py`
--   [ ] T007 [US1] Alembic migrations setup in `backend/alembic/`
+-   [X] T007 [US1] Alembic migrations setup in `backend/alembic/` (Note: Requires a running PostgreSQL database to auto-generate migrations.)
     -   **Description**: Initialize Alembic for database migrations and generate the first migration script based on the defined SQLModel models.
     -   **Acceptance Criteria**:
         -   Alembic is initialized and configured.
@@ -132,7 +132,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Develop and integrate the five required MCP tools (`add_task`, `list_tasks`, `complete_task`, `delete_task`, `update_task`) with database operations.
 
--   [ ] T008 [P] [US2] Implement `add_task` tool in `backend/src/services/mcp_tools.py`
+-   [X] T008 [P] [US2] Implement `add_task` tool in `backend/src/services/mcp_tools.py`
     -   **Description**: Create the MCP tool to add new todo tasks, interacting with the `Task` model and ensuring proper validation and database insertion.
     -   **Acceptance Criteria**:
         -   `add_task` tool class is defined, implementing MCP tool interface.
@@ -143,7 +143,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T004, T007
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/services/mcp_tools.py`
--   [ ] T009 [P] [US2] Implement `list_tasks` tool in `backend/src/services/mcp_tools.py`
+-   [X] T009 [P] [US2] Implement `list_tasks` tool in `backend/src/services/mcp_tools.py`
     -   **Description**: Develop the MCP tool to retrieve a list of tasks, supporting filtering by status or priority.
     -   **Acceptance Criteria**:
         -   `list_tasks` tool class is defined.
@@ -154,7 +154,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T004, T007
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/services/mcp_tools.py`
--   [ ] T010 [P] [US2] Implement `complete_task` tool in `backend/src/services/mcp_tools.py`
+-   [X] T010 [P] [US2] Implement `complete_task` tool in `backend/src/services/mcp_tools.py`
     -   **Description**: Create the MCP tool to mark a task as completed, updating its status in the database.
     -   **Acceptance Criteria**:
         -   `complete_task` tool class is defined.
@@ -165,7 +165,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T004, T007
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/services/mcp_tools.py`
--   [ ] T011 [P] [US2] Implement `delete_task` tool in `backend/src/services/mcp_tools.py`
+-   [X] T011 [P] [US2] Implement `delete_task` tool in `backend/src/services/mcp_tools.py`
     -   **Description**: Develop the MCP tool to permanently remove a task from the database.
     -   **Acceptance Criteria**:
         -   `delete_task` tool class is defined.
@@ -176,7 +176,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T004, T007
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/services/mcp_tools.py`
--   [ ] T012 [P] [US2] Implement `update_task` tool in `backend/src/services/mcp_tools.py`
+-   [X] T012 [P] [US2] Implement `update_task` tool in `backend/src/services/mcp_tools.py`
     -   **Description**: Implement the MCP tool to modify various fields of an existing task (e.g., title, description, priority).
     -   **Acceptance Criteria**:
         -   `update_task` tool class is defined.
@@ -187,7 +187,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T004, T007
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/services/mcp_tools.py`
--   [ ] T013 [US2] MCP tool error handling in `backend/src/services/mcp_tools.py`
+-   [X] T013 [US2] MCP tool error handling in `backend/src/services/mcp_tools.py`
     -   **Description**: Implement robust error handling for all MCP tools, ensuring consistent error responses and logging.
     -   **Acceptance Criteria**:
         -   Tools return consistent error formats as defined in `contracts/api-contracts.md`.
@@ -203,7 +203,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Build the FastAPI application with authentication, the main chat endpoint, and integration with OpenAI Agents SDK and MCP tools.
 
--   [ ] T014 [P] [US3] FastAPI app structure in `backend/src/main.py`, `backend/src/api/`
+-   [X] T014 [P] [US3] FastAPI app structure in `backend/src/main.py`, `backend/src/api/`
     -   **Description**: Set up the basic FastAPI application, including routing, middleware, and dependency injection.
     -   **Acceptance Criteria**:
         -   FastAPI app instance is created in `backend/src/main.py`.
@@ -214,7 +214,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T003
     -   **Complexity**: S
     -   **Files to create/modify**: `backend/src/main.py`, `backend/src/api/__init__.py`, `backend/src/api/health.py`
--   [ ] T015 [US3] Better Auth integration in `backend/src/auth/`
+-   [X] T015 [US3] Better Auth integration in `backend/src/auth/`
     -   **Description**: Integrate Better Auth for secure user authentication and authorization, configuring it with the PostgreSQL backend.
     -   **Acceptance Criteria**:
         -   Better Auth is configured and integrated with FastAPI.
@@ -225,7 +225,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T014, T007
     -   **Complexity**: L
     -   **Files to create/modify**: `backend/src/auth/__init__.py`, `backend/src/auth/config.py`, `backend/src/auth/routes.py`, `backend/src/models/user.py`
--   [ ] T016 [US3] Chat endpoint skeleton in `backend/src/api/chat.py`
+-   [X] T016 [US3] Chat endpoint skeleton in `backend/src/api/chat.py`
     -   **Description**: Create the basic `/api/chat` endpoint, ready to receive user messages and return responses. This will handle message parsing and initial response structure.
     -   **Acceptance Criteria**:
         -   `/api/chat` endpoint is defined and accessible.
@@ -236,7 +236,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T014, T015
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/api/chat.py`
--   [ ] T017 [US3] OpenAI Agents SDK integration in `backend/src/services/openai_agent.py`
+-   [X] T017 [US3] OpenAI Agents SDK integration in `backend/src/services/openai_agent.py`
     -   **Description**: Integrate the OpenAI Agents SDK into the FastAPI application, setting up the client and preparing for agent configuration.
     -   **Acceptance Criteria**:
         -   OpenAI Agents SDK is imported and configured.
@@ -247,7 +247,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T014
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/services/openai_agent.py`, `backend/pyproject.toml`
--   [ ] T018 [US3] Connect MCP tools to agent in `backend/src/services/openai_agent.py`
+-   [X] T018 [US3] Connect MCP tools to agent in `backend/src/services/openai_agent.py`
     -   **Description**: Connect the previously implemented MCP tools (add_task, list_tasks, etc.) to the OpenAI agent, making them available for agent use.
     -   **Acceptance Criteria**:
         -   All 5 MCP tools are registered with the OpenAI agent.
@@ -258,7 +258,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T013, T017
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/services/openai_agent.py`
--   [ ] T019 [US3] Conversation history loading in `backend/src/services/conversation_manager.py`
+-   [X] T019 [US3] Conversation history loading in `backend/src/services/conversation_manager.py`
     -   **Description**: Implement logic to load and manage conversation history from the database for the agent to maintain context.
     -   **Acceptance Criteria**:
         -   Functionality to retrieve messages for a given `conversation_id` is implemented.
@@ -269,7 +269,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T006, T016
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/services/conversation_manager.py`, `backend/src/api/chat.py`
--   [ ] T020 [US3] Request/response logging in `backend/src/middleware/logging.py`
+-   [X] T020 [US3] Request/response logging in `backend/src/middleware/logging.py`
     -   **Description**: Implement comprehensive logging for all incoming requests and outgoing responses in the FastAPI application.
     -   **Acceptance Criteria**:
         -   Custom logging middleware is created.
@@ -285,7 +285,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Fine-tune the OpenAI agent's behavior, system prompt, and context-building capabilities for optimal performance in todo management.
 
--   [ ] T021 [US4] System prompt in `backend/src/config/agent_prompts.py`
+-   [X] T021 [US4] System prompt in `backend/src/config/agent_prompts.py`
     -   **Description**: Craft a detailed system prompt for the OpenAI agent, defining its role, personality, and instructions for using the available MCP tools.
     -   **Acceptance Criteria**:
         -   System prompt is defined in a dedicated configuration file.
@@ -296,7 +296,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T018
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/config/agent_prompts.py`, `backend/src/services/openai_agent.py`
--   [ ] T022 [US4] Tool usage instructions in `backend/src/config/agent_prompts.py`
+-   [X] T022 [US4] Tool usage instructions in `backend/src/config/agent_prompts.py`
     -   **Description**: Provide explicit instructions within the system prompt or agent configuration on how the OpenAI agent should interpret user requests to invoke specific MCP tools.
     -   **Acceptance Criteria**:
         -   Instructions guide the agent on parameter extraction for each tool.
@@ -307,7 +307,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T021
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/src/config/agent_prompts.py`, `backend/src/services/openai_agent.py`
--   [ ] T023 [US4] Context builder in `backend/src/services/context_builder.py`
+-   [X] T023 [US4] Context builder in `backend/src/services/context_builder.py`
     -   **Description**: Implement a component responsible for building the full conversation context for the OpenAI agent, including messages, retrieved tasks, and user preferences.
     -   **Acceptance Criteria**:
         -   `context_builder` module is created.
@@ -323,7 +323,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Develop the Next.js frontend with ChatKit, UI components for chat, and integration with the backend API.
 
--   [ ] T024 [P] [US5] ChatKit setup in `frontend/src/app/layout.tsx`
+-   [X] T024 [P] [US5] ChatKit setup in `frontend/src/app/layout.tsx`
     -   **Description**: Integrate ChatKit into the Next.js project to provide a robust and extensible chat interface foundation.
     -   **Acceptance Criteria**:
         -   ChatKit library is installed and configured.
@@ -334,7 +334,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T002
     -   **Complexity**: S
     -   **Files to create/modify**: `frontend/package.json`, `frontend/src/app/layout.tsx`, `frontend/src/components/chat_ui.tsx`
--   [ ] T025 [P] [US5] OpenAI domain allowlist in `frontend/next.config.js`
+-   [X] T025 [P] [US5] OpenAI domain allowlist in `frontend/next.config.js`
     -   **Description**: Configure Next.js to allow images and resources from OpenAI domains to be displayed in the frontend, preventing security errors.
     -   **Acceptance Criteria**:
         -   `images.domains` in `next.config.js` includes necessary OpenAI domains.
@@ -345,7 +345,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T002
     -   **Complexity**: S
     -   **Files to create/modify**: `frontend/next.config.js`
--   [ ] T026 [US5] Chat UI components in `frontend/src/components/chat/`
+-   [X] T026 [US5] Chat UI components in `frontend/src/components/chat/`
     -   **Description**: Develop the essential UI components for the chat interface, including message display, input field, and conversation list.
     -   **Acceptance Criteria**:
         -   `MessageBubble` component for displaying individual messages (user/assistant) is created.
@@ -356,7 +356,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T024
     -   **Complexity**: M
     -   **Files to create/modify**: `frontend/src/components/chat/MessageBubble.tsx`, `frontend/src/components/chat/ChatInput.tsx`, `frontend/src/components/chat/ConversationList.tsx`
--   [ ] T027 [US5] API integration in `frontend/src/services/api.ts`
+-   [X] T027 [US5] API integration in `frontend/src/services/api.ts`
     -   **Description**: Implement service layer in the frontend to interact with the FastAPI backend API for sending chat messages and managing tasks.
     -   **Acceptance Criteria**:
         -   API client (e.g., `axios` or `fetch`) is configured.
@@ -367,7 +367,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T026, T016
     -   **Complexity**: M
     -   **Files to create/modify**: `frontend/src/services/api.ts`, `frontend/src/hooks/useChat.ts`
--   [ ] T028 [US5] Error handling UI in `frontend/src/components/ErrorDisplay.tsx`
+-   [X] T028 [US5] Error handling UI in `frontend/src/components/ErrorDisplay.tsx`
     -   **Description**: Develop UI components and logic to gracefully display API errors, network issues, and other application-level errors to the user.
     -   **Acceptance Criteria**:
         -   An `ErrorDisplay` component is created.
@@ -378,7 +378,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T027
     -   **Complexity**: M
     -   **Files to create/modify**: `frontend/src/components/ErrorDisplay.tsx`, `frontend/src/services/api.ts`
--   [ ] T029 [US5] Better Auth client in `frontend/src/auth/`
+-   [X] T029 [US5] Better Auth client in `frontend/src/auth/`
     -   **Description**: Implement the client-side authentication logic for Better Auth, handling user login, logout, and token management.
     -   **Acceptance Criteria**:
         -   Client-side authentication library or custom logic is implemented.
@@ -389,7 +389,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T027, T015
     -   **Complexity**: M
     -   **Files to create/modify**: `frontend/src/auth/index.ts`, `frontend/src/auth/context.tsx`, `frontend/src/pages/login.tsx`
--   [ ] T030 [US5] Tool call indicators in `frontend/src/components/chat/MessageBubble.tsx`
+-   [X] T030 [US5] Tool call indicators in `frontend/src/components/chat/MessageBubble.tsx`
     -   **Description**: Implement visual indicators within the chat UI to show when the AI agent is making a tool call and its outcome.
     -   **Acceptance Criteria**:
         -   A loading indicator appears when a tool call is in progress.
@@ -405,7 +405,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Ensure the quality and reliability of the application through comprehensive unit, integration, and end-to-end tests.
 
--   [ ] T031 [P] [US6] MCP tools unit tests in `backend/tests/unit/mcp_tools/`
+-   [X] T031 [P] [US6] MCP tools unit tests in `backend/tests/unit/mcp_tools/`
     -   **Description**: Write unit tests for each of the five MCP tools, verifying their individual logic and interaction with mocked database operations.
     -   **Acceptance Criteria**:
         -   Dedicated test files for each MCP tool are created.
@@ -416,7 +416,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T013
     -   **Complexity**: M
     -   **Files to create/modify**: `backend/tests/unit/mcp_tools/test_add_task.py`, `backend/tests/unit/mcp_tools/test_list_tasks.py`, `backend/tests/unit/mcp_tools/test_update_task.py`, `backend/tests/unit/mcp_tools/test_delete_task.py`, `backend/tests/unit/mcp_tools/test_complete_task.py`
--   [ ] T032 [P] [US6] Chat API integration tests in `backend/tests/integration/api/`
+-   [X] T032 [P] [US6] Chat API integration tests in `backend/tests/integration/api/`
     -   **Description**: Develop integration tests for the FastAPI chat endpoint and task management endpoints, ensuring they correctly interact with the database and MCP tools.
     -   **Acceptance Criteria**:
         -   Integration test suite for `/api/chat` is created.
@@ -427,7 +427,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T020
     -   **Complexity**: L
     -   **Files to create/modify**: `backend/tests/integration/api/test_chat_api.py`, `backend/tests/integration/api/test_task_api.py`
--   [ ] T033 [US6] Natural language E2E tests in `e2e/natural_language_tests.py`
+-   [X] T033 [US6] Natural language E2E tests in `e2e/natural_language_tests.py`
     -   **Description**: Create end-to-end tests that simulate natural language interactions with the chatbot, verifying the AI's ability to interpret commands and execute tools.
     -   **Acceptance Criteria**:
         -   E2E test suite uses a natural language input mechanism (e.g., directly to the chat API).
@@ -438,7 +438,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T023, T032
     -   **Complexity**: L
     -   **Files to create/modify**: `e2e/natural_language_tests.py`
--   [ ] T034 [P] [US6] Frontend component tests in `frontend/src/components/**/*.test.tsx`
+-   [X] T034 [P] [US6] Frontend component tests in `frontend/src/components/**/*.test.tsx`
     -   **Description**: Write unit and integration tests for key frontend UI components (e.g., `MessageBubble`, `ChatInput`, `ConversationList`) using a suitable framework (e.g., Jest, React Testing Library).
     -   **Acceptance Criteria**:
         -   Test files are created for core chat UI components.
@@ -454,7 +454,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Deploy the backend and frontend applications to their respective cloud platforms and establish production-level end-to-end testing.
 
--   [ ] T035 [US7] Backend to Railway/Render in `backend/`
+-   [X] T035 [US7] Backend to Railway/Render in `backend/`
     -   **Description**: Configure and deploy the FastAPI backend application to a cloud platform like Railway or Render, ensuring it's accessible and scalable.
     -   **Acceptance Criteria**:
         -   Backend application is successfully deployed.
@@ -465,7 +465,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T032
     -   **Complexity**: L
     -   **Files to create/modify**: `backend/Dockerfile`, `backend/railway.json` (or similar for Render)
--   [ ] T036 [US7] Frontend to Vercel in `frontend/`
+-   [X] T036 [US7] Frontend to Vercel in `frontend/`
     -   **Description**: Deploy the Next.js frontend application to Vercel, ensuring it can connect to the deployed backend.
     -   **Acceptance Criteria**:
         -   Frontend application is successfully deployed to Vercel.
@@ -476,7 +476,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
     -   **Dependencies**: T034, T035
     -   **Complexity**: M
     -   **Files to create/modify**: `frontend/vercel.json` (or similar)
--   [ ] T037 [US7] Production E2E testing in `e2e/production_tests.py`
+-   [X] T037 [US7] Production E2E testing in `e2e/production_tests.py`
     -   **Description**: Create end-to-end tests specifically for the deployed production environment, verifying full system functionality from the user's perspective.
     -   **Acceptance Criteria**:
         -   E2E tests target the deployed backend and frontend.
@@ -492,7 +492,7 @@ Tasks are ordered sequentially within phases. Dependencies between user stories 
 
 **Goal**: Create a comprehensive `README.md` that guides developers and users through setup, usage, and deployment.
 
--   [ ] T038 [US8] Comprehensive README in `README.md`
+-   [X] T038 [US8] Comprehensive README in `README.md`
     -   **Description**: Update the main `README.md` file with detailed instructions for setting up the project, running the backend and frontend, deployment, and API usage.
     -   **Acceptance Criteria**:
         -   `README.md` includes project overview and motivation.
